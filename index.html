@@ -123,8 +123,8 @@ function zeige(art, z){
   erg.className="ergebnis "+k[0]; erg.style.display="block";
   $("#stxt").textContent=t[k[1]]; $("#shin").textContent=t[k[2]];
   const dl=$("#dl"); dl.innerHTML="";
-  if(z){ [["f_name",z.name],["f_firma",z.firma],["f_kurs",z.kurs],["f_regel",z.regel],["f_datum",z.datum],["f_gueltig",fmt(z.gueltig_bis)],["f_ausb",z.ausbilder],["f_nr",z.nr]]
-    .forEach(([a,v])=>{ if(!v) return; const dt=document.createElement("dt"), dd=document.createElement("dd"); dt.textContent=t[a]; dd.textContent=v; dl.append(dt,dd); });
+  if(z){ [["f_name",z.name],["f_firma",z.firma],["f_kurs",z.kurs],["f_regel",z.regel],["f_datum",z.datum],["f_gueltig",fmt(z.gueltig_bis)],["f_ausb",z.ausbilder],["f_nr",z.nr]].concat(z.extra||[])
+    .forEach(([a,v])=>{ if(!v) return; const dt=document.createElement("dt"), dd=document.createElement("dd"); dt.textContent=t[a]||a; dd.textContent=v; dl.append(dt,dd); });
     if(DATEN){ const dt=document.createElement("dt"), dd=document.createElement("dd"); dt.textContent=t.stand; dd.textContent=DATEN.stand; dd.style.fontWeight=400; dl.append(dt,dd); } }
 }
 async function los(nr, code){
